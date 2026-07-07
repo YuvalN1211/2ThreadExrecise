@@ -1,16 +1,18 @@
 import threading
 
 counter = 0
+counter_lock = threading.Lock()
 
 def Add():
     global counter
     for i in range(100000):
-        counter += 1
+        with counter_lock:
+            counter += 1
 
 def Sub():
     global counter
-    for i in range(100000):
-        counter -= 1
+    with counter_lock:
+            counter -= 1
 
 thread1 = threading.Thread(target=Add)
 thread2 = threading.Thread(target=Sub)
